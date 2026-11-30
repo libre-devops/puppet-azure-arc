@@ -34,7 +34,7 @@ unit: deps
 # Systems are beaker-hostgenerator names (almalinux9, rocky10, debian13, ubuntu2404, sles15); COLLECTION
 # picks the agent (openvox8, openvox9).
 acceptance platform collection="openvox8": deps
-    scripts/acceptance.sh '{{ platform }}' '{{ collection }}'
+    tools/acceptance.sh '{{ platform }}' '{{ collection }}'
 
 # Write REFERENCE.md from the manifests' documentation.
 reference: deps
@@ -46,13 +46,13 @@ secrets:
 
 # Build the module's release archive into pkg/.
 build: deps
-    rm -rf pkg
-    bundle exec ruby -e 'require "puppet/modulebuilder"; puts Puppet::Modulebuilder::Builder.new(Dir.pwd, "pkg", nil).build'
+    rm -rf pkg && mkdir pkg
+    bundle exec ruby -e 'require "puppet/modulebuilder"; puts Puppet::Modulebuilder::Builder.new(Dir.pwd, File.expand_path("pkg"), nil).build'
 
 # Tag a release and push the tag. CI then publishes it to the Forge: just release 1.0.0
 release version:
-    scripts/release.sh '{{ version }}'
+    tools/release.sh '{{ version }}'
 
 # Publish a release archive to the Puppet Forge (needs PUPPET_FORGE_API_KEY): just publish 1.0.0
 publish version: build
-    scripts/forge-publish.sh '{{ module }}' '{{ version }}'
+    tools/forge-publish.sh '{{ module }}' '{{ version }}'

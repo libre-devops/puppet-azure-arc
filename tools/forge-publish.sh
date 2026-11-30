@@ -4,7 +4,7 @@
 # Retries, so a Forge that fails for a moment does not fail the release. A version the Forge
 # already has is not an error, so the Release workflow can run again after a partial failure.
 #
-# Usage: scripts/forge-publish.sh <module> <version>   (needs PUPPET_FORGE_API_KEY)
+# Usage: tools/forge-publish.sh <module> <version>   (needs PUPPET_FORGE_API_KEY)
 
 set -Eeuo pipefail
 

@@ -3,7 +3,7 @@
 # Run the acceptance tests on one system, in a container, with Beaker. Locally it uses podman's
 # Docker-compatible socket when Docker is not there; CI runners have Docker.
 #
-# Usage: scripts/acceptance.sh <platform> [collection]
+# Usage: tools/acceptance.sh <platform> [collection]
 #   platform    a beaker-hostgenerator system: almalinux9, rocky10, debian13, ubuntu2404, ubuntu2604,
 #               sles15 (bundle exec beaker-hostgenerator --list shows them all)
 #   collection  the agent's package collection: openvox8 (default) or openvox9

@@ -3,7 +3,7 @@
 # Tag a release, signed, and push the tag, which starts the Release workflow. The version must
 # be the one in metadata.json, and CHANGELOG.md must have a section for it.
 #
-# Usage: scripts/release.sh <version>
+# Usage: tools/release.sh <version>
 
 set -Eeuo pipefail
 
