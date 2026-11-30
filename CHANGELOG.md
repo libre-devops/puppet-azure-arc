@@ -4,6 +4,8 @@ Notable changes to this module. The format follows [Keep a Changelog](https://ke
 
 ## Unreleased
 
+## 1.0.0 - 2026-11-30
+
 ### Added
 
 - The `azure_arc` class, doing what the Ansible role `libre_devops.azure_arc` does: `present` and `absent`, and `connect => false` to install and lock down the agent without connecting it.
@@ -12,4 +14,4 @@ Notable changes to this module. The format follows [Keep a Changelog](https://ke
 - The `azure_arc_config` type: the local agent settings (`azcmagent config`), the mode first, each changed only when it differs.
 - The `azure_arc` fact, from `azcmagent show`.
 - Credentials from Hiera converted to `Sensitive` by the module's own data, whatever the backend.
-- Unit tests of the class on every supported system with OpenVox 8 and 9 and Puppet 8, and of the types, providers, function and fact; acceptance tests in containers with OpenVox agents.
+- Unit tests of the class on every supported system with OpenVox 8 and 9 and Puppet 8, and of the types, providers, function and fact; acceptance tests in containers with OpenVox 8 and 9 agents on AlmaLinux 9, Rocky 10, Debian 13, Ubuntu 24.04 and SLES 15.
