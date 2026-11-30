@@ -51,4 +51,7 @@ fi
 export BEAKER_SETFILE="${setfile}{hypervisor=docker,hostname=arc-${platform}${image}}"
 export BEAKER_PUPPET_COLLECTION="${collection}"
 export BEAKER_HYPERVISOR=docker
+# The module and the dependencies in .fixtures.yml go into spec/fixtures/modules, which Beaker
+# installs on the container; rake beaker does not prepare them itself.
+bundle exec rake fixtures:prep
 bundle exec rake beaker
