@@ -6,6 +6,11 @@ require 'spec_helper_acceptance'
 # Microsoft does not support Azure Arc. These install and lock down the agent; connecting,
 # reconnecting and disconnecting are for a lab server outside Azure with a test subscription.
 describe 'azure_arc' do
+  # A fact from this module, which `puppet facts` loads from the module path.
+  def module_fact(name)
+    JSON.parse(shell("puppet facts show #{name} --render-as json").stdout)[name]
+  end
+
   def setting(key)
     JSON.parse(shell('azcmagent config list --json').stdout)['LocalSettings'].find { |entry| entry['Key'] == key }&.fetch('Value')
   end
@@ -51,8 +56,7 @@ describe 'azure_arc' do
     end
 
     it 'reports the agent in the azure_arc fact' do
-      expect(fact('azure_arc.status')).to eq('Disconnected')
-      expect(fact('azure_arc.agent_version')).to match(%r{\A\d+\.\d+\.})
+      expect(module_fact('azure_arc')).to include('status' => 'Disconnected', 'agent_version' => match(%r{\A\d+\.\d+\.}))
     end
   end
 
