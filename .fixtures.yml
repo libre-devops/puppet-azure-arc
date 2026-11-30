@@ -1,0 +1,4 @@
+---
+fixtures:
+  repositories:
+    packages_microsoft_com: https://github.com/libre-devops/puppet-packages-microsoft-com.git

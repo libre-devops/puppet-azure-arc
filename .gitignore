@@ -1,0 +1,18 @@
+# Ruby and the test tools
+/vendor/
+/.bundle/
+/Gemfile.lock
+/Gemfile.local
+/pkg/
+/coverage/
+/log/
+/spec/fixtures/manifests/
+/spec/fixtures/modules/
+/.yardoc/
+.rerun.json
+bolt-debug.log
+
+# Editors
+.idea/
+.vscode/
+.*.sw?

@@ -1,0 +1,20 @@
+# What the Forge release archive leaves out: everything that is only for developing the module.
+/.bundle/
+/.github/
+/.gitattributes
+/.gitignore
+/.pmtignore
+/.puppet-lint.rc
+/.rspec
+/.rubocop.yml
+/.yardoc/
+/Gemfile
+/Gemfile.lock
+/Rakefile
+/coverage/
+/justfile
+/log/
+/pkg/
+/scripts/
+/spec/
+/vendor/

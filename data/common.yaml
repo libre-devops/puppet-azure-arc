@@ -1,0 +1,10 @@
+---
+# Credentials from Hiera (eyaml, or any other backend) arrive as Sensitive, so they never show in
+# reports or logs, whether or not the data marks them.
+lookup_options:
+  azure_arc::service_principal_secret:
+    convert_to: Sensitive
+  azure_arc::service_principal_certificate:
+    convert_to: Sensitive
+  azure_arc::access_token:
+    convert_to: Sensitive
