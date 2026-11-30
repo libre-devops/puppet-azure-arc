@@ -15,12 +15,6 @@ collection="${2:-openvox8}"
 
 setfile="${platform}-64"
 
-# Systems whose image beaker-hostgenerator names is not on Docker Hub get their vendor's own.
-case "${platform}" in
-  sles15) image=',image=registry.suse.com/bci/bci-init:15.7' ;;
-  *) image='' ;;
-esac
-
 if [[ -z "${DOCKER_HOST:-}" ]] && ! docker info >/dev/null 2>&1; then
   socket="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/podman/podman.sock"
   systemctl --user start podman.socket 2>/dev/null || true
@@ -48,7 +42,12 @@ OPTIONS
   export BEAKER_OPTIONS_FILE="${options}"
 fi
 
-export BEAKER_SETFILE="${setfile}{hypervisor=docker,hostname=arc-${platform}${image}}"
+# A system with a nodeset of its own (spec/acceptance/nodesets) uses it; the rest are generated.
+if [[ -f "spec/acceptance/nodesets/${platform}.yml" ]]; then
+  export BEAKER_SETFILE="spec/acceptance/nodesets/${platform}.yml"
+else
+  export BEAKER_SETFILE="${setfile}{hypervisor=docker,hostname=arc-${platform}}"
+fi
 export BEAKER_PUPPET_COLLECTION="${collection}"
 export BEAKER_HYPERVISOR=docker
 # The module and the dependencies in .fixtures.yml go into spec/fixtures/modules, which Beaker

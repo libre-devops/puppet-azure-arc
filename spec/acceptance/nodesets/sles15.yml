@@ -1,0 +1,17 @@
+---
+# SLES 15 in SUSE's own BCI init image, as beaker-hostgenerator names an image Docker Hub does
+# not have. The image ships sshd disabled, which Beaker needs to reach the container, and no
+# wget, which it uses to fetch the OpenVox repository's key on SUSE.
+HOSTS:
+  arc-sles15:
+    platform: sles-15-x86_64
+    hypervisor: docker
+    image: registry.suse.com/bci/bci-init:15.7
+    docker_cmd:
+      - /sbin/init
+    docker_image_commands:
+      - zypper -n in wget
+      - systemctl enable sshd
+    roles:
+      - agent
+CONFIG: {}
