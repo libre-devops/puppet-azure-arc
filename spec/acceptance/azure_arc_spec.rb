@@ -2,6 +2,10 @@
 
 require 'spec_helper_acceptance'
 
+# RSpec runs a group's own examples before its nested groups, and 'an idempotent resource' is a
+# nested group, so every check after it is in a describe block of its own, to run after the
+# manifest is applied.
+#
 # The containers cannot connect to Azure, and GitHub's hosted runners are Azure VMs, where
 # Microsoft does not support Azure Arc. These install and lock down the agent; connecting,
 # reconnecting and disconnecting are for a lab server outside Azure with a test subscription.
@@ -12,7 +16,7 @@ describe 'azure_arc' do
   end
 
   def setting(key)
-    JSON.parse(shell('azcmagent config list --json').stdout)['LocalSettings'].find { |entry| entry['Key'] == key }&.fetch('Value')
+    JSON.parse(shell('/opt/azcmagent/bin/azcmagent config list --json').stdout)['LocalSettings'].find { |entry| entry['Key'] == key }&.fetch('Value')
   end
 
   context 'installed and locked down, not connected' do
@@ -45,18 +49,22 @@ describe 'azure_arc' do
       it { is_expected.to be_running }
     end
 
-    it 'applies each setting' do
-      expect(setting('extensions.allowlist')).to contain_exactly('Microsoft.Azure.Monitor/AzureMonitorLinuxAgent', 'Microsoft.Azure.AzureDefenderForServers/MDE.Linux')
-      expect(setting('guestconfiguration.enabled')).to eq('false')
-      expect(setting('incomingconnections.enabled')).to eq('false')
-      expect(setting('incomingconnections.ports')).to eq(['22'])
-      expect(setting('proxy.url')).to eq('http://proxy.example.com:8080')
-      expect(setting('proxy.bypass')).to eq(['Arc'])
-      expect(setting('extensions.agent.cpulimit')).to eq('10')
+    describe 'the local settings' do
+      it 'are each as given' do
+        expect(setting('extensions.allowlist')).to contain_exactly('Microsoft.Azure.Monitor/AzureMonitorLinuxAgent', 'Microsoft.Azure.AzureDefenderForServers/MDE.Linux')
+        expect(setting('guestconfiguration.enabled')).to eq('false')
+        expect(setting('incomingconnections.enabled')).to eq('false')
+        expect(setting('incomingconnections.ports')).to eq(['22'])
+        expect(setting('proxy.url')).to eq('http://proxy.example.com:8080')
+        expect(setting('proxy.bypass')).to eq(['Arc'])
+        expect(setting('extensions.agent.cpulimit')).to eq('10')
+      end
     end
 
-    it 'reports the agent in the azure_arc fact' do
-      expect(module_fact('azure_arc')).to include('status' => 'Disconnected', 'agent_version' => match(%r{\A\d+\.\d+\.}))
+    describe 'the azure_arc fact' do
+      it 'reports the agent, disconnected' do
+        expect(module_fact('azure_arc')).to include('status' => 'Disconnected', 'agent_version' => match(%r{\A\d+\.\d+\.}))
+      end
     end
   end
 
@@ -75,11 +83,13 @@ describe 'azure_arc' do
       end
     end
 
-    it 'is in monitor mode, with what monitor mode turns off' do
-      expect(setting('config.mode')).to eq('monitor')
-      expect(setting('guestconfiguration.enabled')).to eq('false')
-      expect(setting('incomingconnections.ports')).to eq([])
-      expect(setting('proxy.url')).to eq('')
+    describe 'the local settings' do
+      it 'are in monitor mode, with what monitor mode turns off, and cleared' do
+        expect(setting('config.mode')).to eq('monitor')
+        expect(setting('guestconfiguration.enabled')).to eq('false')
+        expect(setting('incomingconnections.ports')).to eq([])
+        expect(setting('proxy.url')).to eq('')
+      end
     end
   end
 
